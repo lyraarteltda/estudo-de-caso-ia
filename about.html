@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre — Estudo de Caso IA</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f5f1e8'/%3E%3Cpath d='M6 22 L13 15 L18 19 L26 9' fill='none' stroke='%230e9f6e' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='26' cy='9' r='2.4' fill='%23c98a2b'/%3E%3C/svg%3E">
+  <style>
+    .about-nav { display:flex; align-items:center; gap:14px; padding:16px 24px; border-bottom:1px solid var(--line); background:rgba(245,241,232,.85); backdrop-filter:blur(10px); position:sticky; top:0; z-index:50; }
+    .about-nav a { color:var(--emerald-d); text-decoration:none; font-weight:700; font-size:.9rem; display:inline-flex; align-items:center; gap:6px; }
+    .about-nav a:hover { text-decoration:underline; }
+    .about-wrap { max-width:760px; margin:0 auto; padding:48px 24px 80px; }
+    .about-hero { text-align:center; margin-bottom:44px; }
+    .about-hero .glyph { display:flex; justify-content:center; margin-bottom:18px; }
+    .about-hero h1 { font-size:2.2rem; font-weight:800; letter-spacing:-.02em; }
+    .about-hero p { color:var(--ink-2); font-size:1.08rem; margin-top:12px; }
+    .about-sec { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:28px 30px; margin-bottom:20px; box-shadow:var(--shadow-sm); }
+    .about-sec h2 { font-size:1.25rem; font-weight:800; margin-bottom:14px; letter-spacing:-.01em; }
+    .about-sec h2 .pin { color:var(--emerald-d); }
+    .about-sec p { color:var(--ink-2); margin-bottom:12px; }
+    .about-sec ul { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:12px; }
+    .about-sec li { position:relative; padding-left:32px; color:var(--ink-2); }
+    .about-sec li:before { content:''; position:absolute; left:0; top:8px; width:12px; height:12px; border-radius:4px; background:rgba(14,159,110,.2); border:2px solid var(--emerald); }
+    .steps { counter-reset:s; }
+    .steps li { padding-left:44px; min-height:30px; }
+    .steps li:before { content:counter(s); counter-increment:s; width:28px; height:28px; border-radius:8px; background:var(--emerald); border:none; color:#fff; font-weight:800; font-size:.85rem; display:flex; align-items:center; justify-content:center; top:2px; }
+    .byok-note { background:rgba(201,138,43,.1); border:1px solid rgba(201,138,43,.3); border-radius:var(--radius-sm); padding:16px 18px; color:#7a5a1c; font-size:.95rem; }
+    .about-cta { text-align:center; margin-top:36px; }
+    .about-cta a.btn-primary { display:inline-block; width:auto; padding:14px 34px; text-decoration:none; }
+    .live-url { text-align:center; margin-top:14px; font-size:.9rem; color:var(--muted); }
+    .live-url a { color:var(--emerald-d); font-weight:600; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <nav class="about-nav">
+    <a href="index.html">← Voltar para a ferramenta</a>
+  </nav>
+
+  <div class="about-wrap">
+    <div class="about-hero">
+      <div class="glyph" aria-hidden="true">
+        <svg width="60" height="60" viewBox="0 0 52 52" fill="none"><rect x="2" y="2" width="48" height="48" rx="12" fill="#0e2a22"/><path d="M12 36 L22 26 L29 32 L42 17" fill="none" stroke="#3ddc9a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="42" cy="17" r="3.4" fill="#f2b544"/></svg>
+      </div>
+      <h1>Estudo de Caso IA</h1>
+      <p>Transforme o resultado de um cliente ou aluno num estudo de caso profissional — pronto para baixar em PNG e usar como prova social.</p>
+    </div>
+
+    <div class="about-sec">
+      <h2><span class="pin">●</span> O que é</h2>
+      <p>O <strong>Estudo de Caso IA</strong> pega o resultado real que você gerou para um cliente, aluno ou projeto próprio e o transforma num <strong>estudo de caso completo</strong>: um título de impacto, três métricas de destaque, um comparativo antes → depois, a narrativa Desafio → Solução → Resultado e um depoimento em destaque.</p>
+      <p>A IA escreve a redação e extrai os melhores números; a ferramenta renderiza tudo num <strong>one-pager profissional que você baixa em PNG</strong> (ou copia como texto) para usar em páginas de vendas, anúncios, propostas, redes sociais e no WhatsApp.</p>
+    </div>
+
+    <div class="about-sec">
+      <h2><span class="pin">●</span> Para quem é</h2>
+      <ul>
+        <li>Infoprodutores, mentores e coaches que precisam de prova social de alunos</li>
+        <li>Agências e freelancers que fecham clientes mostrando casos de sucesso</li>
+        <li>Prestadores de serviço que querem documentar resultados de forma padronizada</li>
+        <li>Qualquer membro que já entregou um resultado e quer transformá-lo em material de venda</li>
+      </ul>
+    </div>
+
+    <div class="about-sec">
+      <h2><span class="pin">●</span> Como usar</h2>
+      <ul class="steps">
+        <li>Configure sua chave de IA (BYOK) — recomendamos OpenRouter, que dá acesso a vários modelos com uma só chave.</li>
+        <li>Preencha o briefing: cliente, segmento, a situação inicial (o desafio), o que foi feito e o resultado com números.</li>
+        <li>Adicione, se quiser, prazo, um depoimento e a cor de destaque da sua marca.</li>
+        <li>Clique em <strong>Gerar estudo de caso</strong> e revise a prévia. Use <strong>Refazer</strong> para outra versão.</li>
+        <li>Baixe em <strong>PNG</strong>, copie o texto e salve o caso na sua biblioteca para reabrir depois.</li>
+      </ul>
+    </div>
+
+    <div class="about-sec">
+      <h2><span class="pin">●</span> Suas chaves, seu controle (BYOK)</h2>
+      <p class="byok-note">Você usa a <strong>sua própria chave de API</strong>. Ela fica salva apenas no seu navegador (localStorage) e <strong>nunca é enviada para os nossos servidores</strong>. Todo o custo de IA roda na sua conta, com o modelo que você escolher. Nenhum dado do estudo de caso sai do seu navegador — o render acontece localmente.</p>
+    </div>
+
+    <div class="about-cta">
+      <a href="index.html" class="btn-primary">Abrir o Estudo de Caso IA</a>
+      <p class="live-url">Disponível em <a href="https://estudodecaso.maestrosdaia.com" target="_blank" rel="noopener noreferrer">estudodecaso.maestrosdaia.com</a></p>
+    </div>
+
+    <footer class="app-footer" style="margin-top:50px;">
+      <p>Feito com carinho para a comunidade <strong>Maestros da IA</strong></p>
+      <p class="footer-links">
+        <a href="privacy-policy.html">Política de Privacidade</a>
+        <span class="footer-sep">·</span>
+        <a href="data-deletion.html">Solicitar Exclusão de Dados</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
