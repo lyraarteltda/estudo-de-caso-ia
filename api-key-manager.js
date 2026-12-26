@@ -68,7 +68,7 @@ const ApiKeyManager = (function() {
         { id: 'anthropic/claude-sonnet-5', name: 'Claude Sonnet 5 (recomendado)' },
         { id: 'anthropic/claude-opus-5', name: 'Claude Opus 5' },
         { id: 'anthropic/claude-opus-4.8', name: 'Claude Opus 4.8' },
-        { id: 'anthropic/claude-haiku-latest', name: 'Claude Haiku (rápido)' }
+        { id: 'anthropic/claude-haiku-5.5', name: 'Claude Haiku 5.5 (rápido)' }
       ]
     },
     openai: {
@@ -82,7 +82,7 @@ const ApiKeyManager = (function() {
     google: {
       label: 'Google (Gemini)',
       models: [
-        { id: 'google/gemini-3.6-flash', name: 'Gemini 3.6 Flash' },
+        { id: 'google/gemini-3.8-flash', name: 'Gemini 3.8 Flash' },
         { id: 'google/gemini-3.5-flash', name: 'Gemini 3.5 Flash' },
         { id: 'google/gemini-3.1-flash-lite', name: 'Gemini 3.1 Flash Lite' }
       ]
@@ -158,8 +158,22 @@ const ApiKeyManager = (function() {
   const DEFAULT_FAL_MODEL = 'fal-ai/flux/schnell';
   const FAL_MODEL_STORAGE_KEY = STORAGE_PREFIX + 'fal_model';
 
+  // COR-184: modelos que saíram do ar (ou têm data marcada para sair) → o sucessor. Quem tinha um deles salvo
+  // no navegador segue no sucessor, em vez de receber erro na hora de gerar.
+  const MODEL_SUCCESSOR = {
+    'anthropic/claude-haiku-latest': 'anthropic/claude-haiku-5.5',
+    'google/gemini-3.6-flash': 'google/gemini-3.8-flash'
+  };
+  // O que a tela mostra é o que o pedido usa: id que não está mais na lista volta para o padrão.
+  function liveModel(saved, lists, fallback) {
+    const id = MODEL_SUCCESSOR[saved] || saved;
+    const listed = Object.keys(lists).some(function(g) {
+      return lists[g].models.some(function(m) { return m.id === id; });
+    });
+    return listed ? id : fallback;
+  }
   function getModel() {
-    try { return localStorage.getItem(MODEL_STORAGE_KEY) || DEFAULT_MODEL; }
+    try { return liveModel(localStorage.getItem(MODEL_STORAGE_KEY), AI_MODELS, DEFAULT_MODEL); }
     catch { return DEFAULT_MODEL; }
   }
 
