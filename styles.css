@@ -15,11 +15,11 @@
   --card: #fffdf8;
   --ink: #14211c;
   --ink-2: #3c4a43;
-  --muted: #7c877f;
+  --muted: #626b64;
   --line: #e2dccd;
   --line-2: #d3ccba;
   --emerald: #0e9f6e;
-  --emerald-d: #0b7d57;
+  --emerald-d: #0a7451;
   --gold: #c98a2b;
   --danger: #c0392b;
   --radius: 16px;
@@ -109,7 +109,7 @@ select { cursor: pointer; appearance: none;
 }
 .btn-primary {
   width: 100%; color: #fff;
-  background: linear-gradient(180deg, var(--emerald), var(--emerald-d));
+  background: linear-gradient(180deg, #0c845b, var(--emerald-d));
   box-shadow: 0 8px 20px -12px rgba(14,159,110,.7);
 }
 .btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 12px 26px -12px rgba(14,159,110,.8); }
@@ -194,7 +194,7 @@ select { cursor: pointer; appearance: none;
   padding: 7px 14px; color: var(--ink-2); transition: all .13s;
 }
 .chip:hover { border-color: var(--emerald); }
-.chip.active { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+.chip.active { background: #0c845b; border-color: #0c845b; color: #fff; }
 
 .cor-row { display: flex; align-items: center; gap: 12px; }
 input[type="color"] { width: 46px; height: 40px; padding: 3px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--card); cursor: pointer; }
